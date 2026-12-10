@@ -1,35 +1,32 @@
 @import "tailwindcss";
 
 @theme {
-  --font-serif: "Playfair Display", Georgia, "Times New Roman", serif;
   --font-sans: "Plus Jakarta Sans", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
   --font-mono: "IBM Plex Mono", ui-monospace, SFMono-Regular, Menlo, monospace;
 
-  --color-paper: #F7F5F0;
-  --color-paper-warm: #FAF9F6;
-  --color-cream: #FDF6E3;
-  --color-baby-blue: #EBF5FB;
-  --color-periwinkle: #8BAEEB;
-  --color-tape-blue: #3F68D8;
-  --color-butter: #F9E076;
-  --color-crimson: #D93829;
-  --color-ink: #1A1A1A;
-  --color-espresso: #3E2723;
-  --color-espresso-muted: #5C4942;
-  --color-rule: #D5D2CA;
+  --color-canvas: #EEF2F7;
+  --color-surface: #FFFFFF;
+  --color-ink: #12151C;
+  --color-ink-muted: #555E6B;
+  --color-sky: #8EB7E9;
+  --color-sky-soft: #E9F2FC;
+  --color-lime-soft: #D9F28E;
+  --color-sage-soft: #DCE3C7;
+  --color-lavender-soft: #E2E4FA;
+  --color-border: #E2E7EF;
 }
 
 @layer base {
   html {
     font-family: var(--font-sans);
-    background-color: var(--color-paper);
+    background-color: var(--color-canvas);
     color: var(--color-ink);
-    scroll-padding-top: 5rem;
+    scroll-padding-top: 5.5rem;
   }
 
   body {
     overflow-x: hidden;
-    background-color: var(--color-paper);
+    background-color: var(--color-canvas);
   }
 
   h1, h2, h3 {
@@ -37,56 +34,24 @@
   }
 
   :focus-visible {
-    outline: 2px solid #D93829;
+    outline: 2px solid #3B82F6;
     outline-offset: 2px;
   }
 }
 
-/* Tactile archival cotton-paper grain overlay */
-.paper-grain {
-  background-image:
-    radial-gradient(rgba(62, 39, 35, 0.025) 1px, transparent 0),
-    radial-gradient(rgba(26, 26, 26, 0.018) 1px, transparent 0);
-  background-size: 28px 28px;
-  background-position: 0 0, 14px 14px;
+/* Soft sky-blue atmospheric backdrop */
+.sky-atmosphere {
+  background:
+    radial-gradient(circle at 22% 18%, rgba(255, 255, 255, 0.55) 0%, transparent 45%),
+    radial-gradient(circle at 78% 72%, rgba(255, 246, 214, 0.45) 0%, transparent 50%),
+    linear-gradient(135deg, #86B3E7 0%, #A9CCEE 50%, #D9E9F9 100%);
 }
 
-.paper-noise::before {
-  content: "";
-  position: fixed;
-  inset: 0;
-  pointer-events: none;
-  z-index: 40;
-  opacity: 0.04;
-  background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 240 240' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
-}
-
-/* Realistic translucent cream masking tape */
-.masking-tape {
-  background: linear-gradient(
-    90deg,
-    rgba(232, 217, 179, 0.72) 0%,
-    rgba(241, 229, 198, 0.86) 24%,
-    rgba(235, 221, 184, 0.8) 58%,
-    rgba(226, 211, 173, 0.72) 100%
-  );
-  box-shadow:
-    0 1px 3px rgba(62, 39, 35, 0.14),
-    inset 0 0 10px rgba(255, 250, 236, 0.4);
-  backdrop-filter: blur(0.6px);
-  clip-path: polygon(
-    1% 4%, 98% 0%, 100% 18%, 99% 38%, 100% 62%, 98% 84%, 99% 100%,
-    2% 96%, 0% 78%, 1% 52%, 0% 28%
-  );
-}
-
-/* Tactile archival paper styling */
-
-/* Subtle painted gouache feel for organic banner */
-.wave-banner-texture {
-  background-image:
-    radial-gradient(ellipse at 18% 25%, rgba(255, 255, 255, 0.18) 0%, transparent 55%),
-    radial-gradient(ellipse at 82% 78%, rgba(49, 86, 173, 0.14) 0%, transparent 52%);
+/* Crisp glassmorphic pill surface */
+.glass-pill {
+  background: rgba(255, 255, 255, 0.8);
+  backdrop-filter: blur(10px);
+  border: 1px solid rgba(255, 255, 255, 0.76);
 }
 
 /* Respect reduced motion preferences */
@@ -103,16 +68,19 @@
   }
 }
 
-/* Print-only layout for the resume preview */
+/* Print-only layout for resume or certificate preview */
 @media print {
   body * {
     visibility: hidden;
   }
   #printable-resume-sheet,
-  #printable-resume-sheet * {
+  #printable-resume-sheet *,
+  #printable-certificate-sheet,
+  #printable-certificate-sheet * {
     visibility: visible;
   }
-  #printable-resume-sheet {
+  #printable-resume-sheet,
+  #printable-certificate-sheet {
     position: absolute;
     left: 0;
     top: 0;

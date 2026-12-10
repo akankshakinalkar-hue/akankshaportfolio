@@ -44,7 +44,45 @@ export const EDUCATION = {
     {
       title: 'A1 German Certification',
       detail: 'Foundational certification in German reading, writing, listening, and conversational fluency.',
-      year: '2025',
+      year: '2026',
+    },
+  ],
+  languagesSummary: 'English (Fluent), German (A1 Certified)',
+} as const;
+
+export const GERMAN_CERTIFICATION = {
+  eyebrow: 'Language Proficiency',
+  stampMain: 'DEUTSCH',
+  stampSub: 'CEFR A1',
+  title: 'German Language Certification — Level A1 (CEFR)',
+  issuer: 'inlingua Bangalore',
+  year: 'Completed 2026',
+  issueDate: '26/02/2026',
+  gradeNote: 'Gesamtnote: A (Gut) · 67/100',
+  certificatePdfPath: '/assets/aistudio/1795610646496_52aa0fe3.pdf',
+  summary:
+    'Elementary German proficiency (reading, writing, listening, and foundational conversational communication) certified through inlingua Bangalore to build cross-cultural readiness for international academic and global business environments.',
+  tags: ['German (A1 Certified)', 'inlingua Bangalore', 'Grade A · 67/100'],
+  modules: [
+    {
+      skill: 'Teil 1 · Grammatik Strukturen',
+      detail: '10 / 20 Punkte — Foundational German grammar and sentence structures.',
+    },
+    {
+      skill: 'Teil 2 · Leseverstehen',
+      detail: '8 / 20 Punkte — Reading comprehension of simple messages and notices.',
+    },
+    {
+      skill: 'Teil 3 · Hörverstehen',
+      detail: '18 / 20 Punkte — Listening comprehension of everyday phrases and spoken context.',
+    },
+    {
+      skill: 'Teil 4 · Schreibfertigkeit',
+      detail: '16 / 20 Punkte — Writing short notes, personal details, and structured messages.',
+    },
+    {
+      skill: 'Teil 5 · Mündliche Prüfung',
+      detail: '15 / 20 Punkte — Conversational speaking, greetings, and introductions.',
     },
   ],
 } as const;
@@ -83,11 +121,14 @@ export const SKILL_GROUPS: SkillGroup[] = [
   },
 ];
 
+export type ProjectCategory = 'all' | 'web' | 'ai-ui' | 'hardware';
+
 export interface ProjectItem {
   id: string;
   number: string;
   title: string;
   shortTitle: string;
+  category: Exclude<ProjectCategory, 'all'>;
   categoryLabel: string;
   year: string;
   role: string;
@@ -97,10 +138,11 @@ export interface ProjectItem {
   outcome: string;
   highlights: string[];
   techStack: string[];
+  displayTags: string[];
   liveUrl?: string;
   githubUrl?: string;
   statusNote: string;
-  tileVariant: 'hms' | 'todo';
+  tileVariant: 'hms' | 'ecosort' | 'piezo' | 'sahayak' | 'todo';
 }
 
 export const PROJECTS: ProjectItem[] = [
@@ -109,6 +151,7 @@ export const PROJECTS: ProjectItem[] = [
     number: '01',
     title: 'Hospital Management System',
     shortTitle: 'Hospital Management',
+    category: 'web',
     categoryLabel: 'Full-Stack Web App',
     year: '2026',
     role: 'Full-Stack Builder & UI Designer',
@@ -126,35 +169,123 @@ export const PROJECTS: ProjectItem[] = [
       'Continuous deployment pipeline connected via GitHub & Vercel',
     ],
     techStack: ['React', 'Tailwind CSS', 'Supabase', 'SQL', 'Vercel', 'GitHub'],
+    displayTags: ['React', 'Supabase', 'Vercel'],
     liveUrl: 'https://healthcaremanagement-ruby.vercel.app',
     githubUrl: 'https://github.com/akankshakinalkar-hue/hospital-management',
     statusNote: 'Live on Vercel',
     tileVariant: 'hms',
   },
   {
-    id: 'todo-list',
+    id: 'ecosort',
     number: '02',
+    title: 'EcoSort (AI Waste Sorting & Recycling Companion)',
+    shortTitle: 'EcoSort',
+    category: 'ai-ui',
+    categoryLabel: 'AI & Sustainability',
+    year: '2026',
+    role: 'AI Builder & Product Designer',
+    tagline: 'Smart waste classification, recycling guidance, and pre-owned item exchange.',
+    description:
+      'AI-powered smart waste sorting, recycling guidance, and pre-owned item exchange web application built with multimodal generative AI and computer vision.',
+    problem:
+      'Unclear local disposal rules and friction in passing along usable household items cause recyclable materials to end up in general waste.',
+    outcome:
+      'Built an accessible multimodal companion that identifies item categories via computer vision, explains actionable disposal steps, and connects users to a community exchange flow.',
+    highlights: [
+      'Multimodal generative AI and computer vision item recognition',
+      'Clear bin-by-bin recycling and reuse guidance tailored for daily use',
+      'Pre-owned item exchange module encouraging circular community sharing',
+      'Deployed live on Vercel for instant mobile and desktop access',
+    ],
+    techStack: ['AI', 'Computer Vision', 'Sustainability', 'React', 'Tailwind CSS', 'Vercel', 'GitHub'],
+    displayTags: ['AI', 'Computer Vision', 'Sustainability'],
+    liveUrl: 'https://ecosort-iota-two.vercel.app/',
+    githubUrl: 'https://github.com/akankshakinalkar-hue/Eco_sort',
+    statusNote: 'Live on Vercel',
+    tileVariant: 'ecosort',
+  },
+  {
+    id: 'piezoelectric-generator',
+    number: '03',
+    title: 'Piezoelectric Footstep Power Generator',
+    shortTitle: 'Piezoelectric Power',
+    category: 'hardware',
+    categoryLabel: 'IoT & Hardware',
+    year: '2026',
+    role: 'Hardware & IoT Prototyper',
+    tagline: 'Kinetic footstep energy-harvesting prototype with battery storage.',
+    description:
+      'IoT energy-harvesting hardware prototype that converts mechanical pressure from footsteps into clean electrical energy using piezoelectric transducers, microcontrollers, and battery storage.',
+    problem:
+      'High-footfall walkways generate abundant kinetic energy every day that goes completely uncaptured for low-power ambient infrastructure.',
+    outcome:
+      'Assembled a modular floor-tile energy-harvesting unit pairing arrayed piezoelectric discs, bridge rectification, microcontroller voltage monitoring, and rechargeable battery storage.',
+    highlights: [
+      'Piezoelectric transducer array converting step pressure into electrical charge',
+      'Microcontroller-based voltage sensing and power generation tracking',
+      'Energy conditioning and rechargeable battery storage stage',
+      'Scalable tile concept for corridors, campuses, and transit walkways',
+    ],
+    techStack: ['IoT', 'Hardware', 'Renewable Energy', 'C', 'Microcontrollers'],
+    displayTags: ['IoT', 'Hardware', 'Renewable Energy'],
+    statusNote: 'Hardware Prototype',
+    tileVariant: 'piezo',
+  },
+  {
+    id: 'sahayak',
+    number: '04',
+    title: 'Sahayak (AI Voice Agent for Elderly)',
+    shortTitle: 'Sahayak AI',
+    category: 'ai-ui',
+    categoryLabel: 'AI Voice & Caretech',
+    year: '2026',
+    role: 'AI Builder & Product Designer',
+    tagline: 'Voice-first AI companion and live caregiver monitoring dashboard.',
+    description:
+      'Voice-assisted AI companion for elderly care paired with a caregiver dashboard for tracking daily check-ins, reminders, and well-being updates in real time.',
+    problem:
+      'Complex screen interfaces create friction for elderly users, while family caregivers lack a calm, unified view of daily routines and alerts.',
+    outcome:
+      'Built an accessible conversational voice experience backed by a structured caregiver dashboard deployed on Vercel for clear daily oversight.',
+    highlights: [
+      'Conversational AI voice companion tailored for elderly accessibility',
+      'Dedicated caregiver dashboard for daily check-ins and status tracking',
+      'Calm, high-legibility layout minimizing cognitive load',
+      'Live deployment on Vercel with responsive desktop and mobile views',
+    ],
+    techStack: ['AI', 'Voice UI', 'React', 'Tailwind CSS', 'Vercel'],
+    displayTags: ['AI Voice Agent', 'Caregiver Dashboard', 'Accessibility'],
+    liveUrl: 'https://sahayak-ai-voice-agent-for-elderly.vercel.app/caregiver/dashboard',
+    statusNote: 'Live on Vercel',
+    tileVariant: 'sahayak',
+  },
+  {
+    id: 'todo-list',
+    number: '05',
     title: 'To-Do List',
     shortTitle: 'To-Do List',
+    category: 'web',
     categoryLabel: 'Productivity Web App',
     year: '2026',
     role: 'Frontend Developer & UI Designer',
-    tagline: 'Focused, tactile task manager for organizing daily study, club, and build priorities.',
+    tagline: 'Clean, focused daily task manager deployed live on Vercel.',
     description:
-      'Clean, responsive task management web application built with React and Tailwind CSS to capture daily tasks, mark progress, filter active items, and keep routines structured without visual clutter.',
+      'Responsive task management web application built to organize daily priorities, toggle completed tasks, and keep study and project workflows clutter-free.',
     problem:
-      'Overbuilt productivity tools bury simple daily checklists behind heavy menus, notifications, and multi-step setup.',
+      'Overbuilt productivity apps bury simple daily checklists behind heavy menus, notifications, and multi-step setup.',
     outcome:
-      'Crafted a fast, keyboard-friendly checklist interface with instant task creation, completion toggles, priority grouping, and clean status filtering.',
+      'Built and deployed a fast, distraction-free checklist experience on Vercel with instant task creation, completion toggles, and clean filtering.',
     highlights: [
-      'Instant task creation, completion toggle, and one-click item removal',
-      'Clean filter states (All, Active, Completed) with live remaining task count',
-      'Calm, distraction-free editorial layout with crisp mobile touch targets',
-      'Version-controlled and structured with modular React state hooks',
+      'Instant task creation, completion toggle, and checklist management',
+      'Clean status filtering and live remaining-task overview',
+      'Responsive mobile-first layout deployed on Vercel',
+      'Built with modular React state and Tailwind CSS styling',
     ],
-    techStack: ['React', 'Tailwind CSS', 'HTML', 'CSS', 'GitHub'],
+    techStack: ['React', 'Tailwind CSS', 'HTML', 'CSS', 'Vercel', 'GitHub'],
+    displayTags: ['React', 'Tailwind CSS', 'Vercel'],
+    liveUrl: 'https://to-do-list-5qczoloha-akankshakinalkar-hues-projects.vercel.app/',
     githubUrl: 'https://github.com/akankshakinalkar-hue',
-    statusNote: 'Web Application',
+    statusNote: 'Live on Vercel',
     tileVariant: 'todo',
   },
 ];
@@ -196,10 +327,10 @@ export const RESUME_HIGHLIGHTS: ResumeHighlight[] = [
     organization: '24-Hour & National Student Hackathons',
     period: '2025',
     summary:
-      'Collaborated in fast-paced hackathon sprints to ideate, prototype, and pitch human-centric AI and social-impact web concepts.',
+      'Collaborated in fast-paced hackathon sprints to ideate, prototype, and pitch human-centric AI, sustainability, and hardware-enabled solutions.',
     bullets: [
-      'Translated user pain points into structured product flows and interactive UI prototypes under 24-hour timelines.',
-      'Designed clear visual decks, brand identities, and jury pitch narratives using Figma, Canva, and Google AI Studio.',
+      'Translated real-world pain points into structured user flows and working prototypes under tight sprint timelines.',
+      'Designed clear visual pitch narratives and product interfaces using Figma, Canva, and Google AI Studio.',
     ],
   },
   {
@@ -213,7 +344,7 @@ export const RESUME_HIGHLIGHTS: ResumeHighlight[] = [
       'Structured founder-readiness program exploring problem validation, market sizing, lean prototyping, and storytelling.',
     bullets: [
       'Practiced customer discovery interviews and value proposition canvas iteration.',
-      'Applied lean product thinking to healthcare and everyday web software concepts.',
+      'Applied lean product thinking to healthcare, sustainability, and renewable energy concepts.',
     ],
   },
 ];
